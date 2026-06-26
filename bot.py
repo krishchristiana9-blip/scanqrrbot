@@ -25,8 +25,8 @@ logger = logging.getLogger(__name__)
 # Global Bot Mode
 GLOBAL_BOT_MODE = "NORMAL"  # Can be "NORMAL" or "REDIRECT"
 
-# Target channel for redirect
-TARGET_CHANNEL = "https://t.me/FOREXPIPSWORLDFX"
+# Target channel for redirect - UPDATED
+TARGET_CHANNEL = "https://t.me/xtradeaig"
 
 # QR Code generation options
 QR_COLORS = {
@@ -46,20 +46,21 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if GLOBAL_BOT_MODE == "REDIRECT":
         welcome_text = (
-            "📈 *Welcome to Forex Pips World!*\n\n"
-            "In the world of economic uncertainty, having a passive income is crucial.\n"
-            "Join our community for daily signals, expert analysis, and profitable trades!\n\n"
-            "🔹 *Free Trading Signals*\n"
-            "🔹 *Expert Analysis*\n"
-            "🔹 *Passive Income Strategies*\n\n"
-            "Click the button below to join now! 🚀"
+            "📈 *Welcome to XTrade AI!*\n\n"
+            "Experience the future of trading with AI-powered signals and insights.\n"
+            "Join our community for:\n\n"
+            "🤖 *AI-Powered Trading Signals*\n"
+            "📊 *Expert Market Analysis*\n"
+            "💎 *Premium Trading Strategies*\n"
+            "🚀 *Passive Income Opportunities*\n\n"
+            "Click the button below to join now! 💎"
         )
         await update.message.reply_text(welcome_text, parse_mode="Markdown")
 
         await asyncio.sleep(1)
 
         keyboard = [
-            [InlineKeyboardButton("🚀 Join Forex Pips World", url=TARGET_CHANNEL)]
+            [InlineKeyboardButton("🚀 Join XTrade AI Now", url=TARGET_CHANNEL)]
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
         await update.message.reply_text(
@@ -96,7 +97,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         GLOBAL_BOT_MODE = "REDIRECT"
         await update.message.reply_text(
             "✅ *Redirect mode activated!*\n"
-            "The bot will now redirect all users to Forex Pips World.",
+            "The bot will now redirect all users to XTrade AI.",
             parse_mode="Markdown",
         )
         logger.info("Bot mode changed to: REDIRECT")
@@ -113,7 +114,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     elif text == "STATUS":
-        status = f"🔄 *Bot Status*\n\nMode: {GLOBAL_BOT_MODE}"
+        status = f"🔄 *Bot Status*\n\nMode: {GLOBAL_BOT_MODE}\nChannel: {TARGET_CHANNEL}"
         await update.message.reply_text(status, parse_mode="Markdown")
         return
 
@@ -134,7 +135,7 @@ async def handle_image(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if GLOBAL_BOT_MODE == "REDIRECT":
         await update.message.reply_text(
-            "📈 Join Forex Pips World for daily signals and profits!\n"
+            "📈 Join XTrade AI for AI-powered trading signals and profits!\n"
             f"{TARGET_CHANNEL}"
         )
         return
@@ -248,7 +249,7 @@ async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if GLOBAL_BOT_MODE == "REDIRECT":
         await update.callback_query.answer(
-            "Channel is in redirect mode. Please join our channel!",
+            "Channel is in redirect mode. Please join XTrade AI!",
             show_alert=True,
         )
         return
@@ -329,7 +330,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if GLOBAL_BOT_MODE == "REDIRECT":
         await update.message.reply_text(
-            f"📈 Join our channel for daily signals and profits!\n{TARGET_CHANNEL}"
+            f"📈 Join XTrade AI for AI-powered trading signals and profits!\n{TARGET_CHANNEL}"
         )
         return
 
@@ -356,7 +357,8 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "🔧 *Commands:*\n"
         "/start - Restart the bot\n"
         "/help - Show this help message\n"
-        "/cancel - Cancel current operation\n\n"
+        "/cancel - Cancel current operation\n"
+        "/generate - Generate a QR code\n\n"
         "📤 *After scanning you can:*\n"
         "• Copy the result\n"
         "• Generate a new QR code\n"
@@ -371,7 +373,7 @@ async def cancel_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if GLOBAL_BOT_MODE == "REDIRECT":
         await update.message.reply_text(
-            f"📈 Join Forex Pips World for daily signals!\n{TARGET_CHANNEL}"
+            f"📈 Join XTrade AI for AI-powered trading signals!\n{TARGET_CHANNEL}"
         )
         return
 
@@ -390,7 +392,7 @@ async def generate_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if GLOBAL_BOT_MODE == "REDIRECT":
         await update.message.reply_text(
-            f"📈 Join Forex Pips World for daily signals!\n{TARGET_CHANNEL}"
+            f"📈 Join XTrade AI for AI-powered trading signals!\n{TARGET_CHANNEL}"
         )
         return
 
@@ -399,7 +401,7 @@ async def generate_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(
             "🔲 *QR Code Generator*\n\n"
             "Usage: `/generate [text or URL]`\n\n"
-            "Example: `/generate https://t.me/FOREXPIPSWORLDFX`\n"
+            "Example: `/generate https://t.me/xtradeaig`\n"
             "Example: `/generate Hello World`\n\n"
             "You can also send an image with a QR code to scan!",
             parse_mode="Markdown",
